@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Como o Navegador Monta uma Página</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body id="topo">
+
+<header>
+    <h1>O que acontece antes de um site aparecer na tela?</h1>
+    <p>
+        Quando a gente digita um site no navegador, parece que tudo carrega instantaneamente.
+        Mas por trás disso existe um processo bem organizado que envolve DOM, CSSOM,
+        cálculo de layout e pintura dos elementos.
+    </p>
+
+    <nav>
+        <ul>
+            <li><a href="#etapas">Etapas</a></li>
+            <li><a href="#dom">DOM</a></li>
+            <li><a href="#cssom">CSSOM</a></li>
+            <li><a href="#renderizacao">Renderização</a></li>
+            <li><a href="#tabela">Comparação</a></li>
+        </ul>
+    </nav>
+</header>
+
+<hr>
+
+<main>
+
+<section id="etapas">
+    <h2>Resumo das etapas</h2>
+
+    <p>
+        O navegador segue uma sequência até mostrar tudo na tela.
+        Dá pra resumir assim:
+    </p>
+
+    <ol>
+        <li>Baixa o arquivo HTML</li>
+        <li>Monta a árvore do <strong>DOM</strong></li>
+        <li>Baixa o CSS</li>
+        <li>Monta a árvore do <strong>CSSOM</strong></li>
+        <li>Junta os dois e cria a <mark>Render Tree</mark></li>
+        <li>Calcula posição e tamanho (Layout)</li>
+        <li>Desenha tudo na tela (Paint)</li>
+    </ol>
+
+    <p>
+        Cada parte depende da anterior. Se o CSS ainda não carregou,
+        por exemplo, o navegador espera antes de finalizar o visual.
+    </p>
+</section>
+
+<section id="dom">
+    <h2>Construção do <abbr title="Document Object Model">DOM</abbr></h2>
+
+    <article>
+        <p>
+            O DOM basicamente é a estrutura da página.  
+            O navegador pega o HTML e transforma tudo em uma árvore de elementos.
+        </p>
+
+        <blockquote>
+            "O DOM é uma interface que representa documentos como uma estrutura em árvore."
+            – Referência técnica da MDN
+        </blockquote>
+
+        <p>Por exemplo:</p>
+
+<pre>
+<code>
+&lt;body&gt;
+   &lt;h1&gt;Meu site&lt;/h1&gt;
+   &lt;p&gt;Um parágrafo&lt;/p&gt;
+&lt;/body&gt;
+</code>
+</pre>
+
+        <p>
+            Esse código vira uma estrutura organizada que o JavaScript pode acessar depois.
+        </p>
+    </article>
+
+    <figure>
+        <picture>
+            <source media="(min-width: 800px)" srcset="https://via.placeholder.com/600x300">
+            <img 
+                src="https://via.placeholder.com/400x200"
+                alt="Exemplo ilustrativo de uma árvore DOM"
+                width="400"
+                height="200"
+                loading="lazy">
+        </picture>
+        <figcaption>Representação simples de como o HTML vira uma árvore.</figcaption>
+    </figure>
+
+</section>
+
+<section id="cssom">
+    <h2>Construção do CSSOM</h2>
+
+    <p>
+        O CSSOM funciona de forma parecida com o DOM, mas ele guarda as regras de estilo.
+        Tipo cores, tamanhos, espaçamentos e fontes.
+    </p>
+
+    <p>
+        Enquanto o DOM diz <em>o que existe</em>, o CSSOM diz <strong>como aquilo vai parecer</strong>.
+    </p>
+
+</section>
+
+<section id="renderizacao">
+    <h2>Render Tree, Layout e Paint</h2>
+
+    <p>
+        Depois que o DOM e o CSSOM estão prontos,
+        o navegador cria a chamada <strong>Render Tree</strong>.
+    </p>
+
+    <h3>Layout</h3>
+    <p>
+        Aqui o navegador calcula onde cada elemento vai ficar na tela
+        e qual será o tamanho dele.
+    </p>
+
+    <h3>Paint</h3>
+    <p>
+        Nessa parte acontece a "pintura".  
+        Ou seja, os pixels realmente aparecem.
+    </p>
+
+    <a href="#topo">Voltar ao topo</a>
+</section>
+
+<section id="tabela">
+    <h2>Comparação entre DOM e CSSOM</h2>
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Item</th>
+                <th>DOM</th>
+                <th>CSSOM</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Origem</td>
+                <td>HTML</td>
+                <td>CSS</td>
+            </tr>
+            <tr>
+                <td>Função</td>
+                <td>Organizar estrutura</td>
+                <td>Definir estilos</td>
+            </tr>
+            <tr>
+                <td>Tipo de árvore</td>
+                <td>Elementos</td>
+                <td>Regras de estilo</td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+</main>
+
+<aside>
+    <h3>Links para estudo</h3>
+    <ul>
+        <li>
+            <a href="https://developer.mozilla.org/pt-BR/docs/Web/API/Document_Object_Model"
+               target="_blank"
+               rel="noopener noreferrer">
+               Documentação sobre DOM - MDN
+            </a>
+        </li>
+        <li>
+            <a href="https://developer.mozilla.org/pt-BR/docs/Web/Performance/Critical_rendering_path"
+               target="_blank"
+               rel="noopener noreferrer">
+               Caminho crítico de renderização
+            </a>
+        </li>
+    </ul>
+</aside>
+
+<hr>
+
+<footer>
+    <p>Autor: Felipe Araújo</p>
+    <p>
+        Data:
+        <time datetime="2026-03-02">02 de março de 2026</time>
+    </p>
+    <p>
+        Contato:
+        <a href="mailto:felipe@email.com">felipe@email.com</a>
+    </p>
+</footer>
+
+</body>
+</html>
